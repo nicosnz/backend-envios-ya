@@ -2,8 +2,8 @@ package com.ucb.enviosya.model.usuarios;
 import java.util.List;
 import java.util.stream.Collectors;
 
-public class ObtenerEnviosTransito {
-    public static List<Repartidor> obtenerEnviosTransito() {
+public class ObtenerEnviosTransito implements ObtenerEnvios {
+    public  List<Repartidor> obtenerEnvios() {
         return Operador.getInstance().getRepartidores().stream()
                 .filter(r -> r.getEnviosAsignados() != null && !r.getEnviosAsignados().isEmpty())
                 .filter(r -> r.getEnviosAsignados().stream()

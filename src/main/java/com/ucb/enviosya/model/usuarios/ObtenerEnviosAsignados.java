@@ -7,9 +7,10 @@ import java.util.List;
 
 import java.util.stream.Collectors;
 
-public class ObtenerEnviosAsignados {
+public class ObtenerEnviosAsignados implements ObtenerEnvios{
 
-    public static List<Repartidor> obtenerEnviosAsignados() {
+
+    public List<Repartidor> obtenerEnvios (){
         return Operador.getInstance().getRepartidores().stream()
                 .filter(r -> r.getEnviosAsignados() != null && !r.getEnviosAsignados().isEmpty())
                 .filter(r -> r.getEnviosAsignados().stream()

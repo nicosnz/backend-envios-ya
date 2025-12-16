@@ -56,7 +56,7 @@ public class MainController {
     }
     @GetMapping("/operador/mis-envios-asignados")
     public ResponseEntity<List<Repartidor>> obtenerEnviosAsignadosOperador(){
-        List<Repartidor> repartidoresConEnvios = ObtenerEnviosAsignados.obtenerEnviosAsignados();
+        List<Repartidor> repartidoresConEnvios = new ObtenerEnviosAsignados().obtenerEnvios();
         if (repartidoresConEnvios.isEmpty()) {
 
             return ResponseEntity.noContent().build();
@@ -65,7 +65,7 @@ public class MainController {
     }
     @GetMapping("/operador/mis-envios-transito")
     public ResponseEntity<List<Repartidor>> obtenerEnviosTransitoOperador(){
-        List<Repartidor> repartidoresConEnviosTransito = ObtenerEnviosTransito.obtenerEnviosTransito();
+        List<Repartidor> repartidoresConEnviosTransito = new ObtenerEnviosTransito().obtenerEnvios();
         if (repartidoresConEnviosTransito.isEmpty()) {
 
             return ResponseEntity.noContent().build();
@@ -74,7 +74,7 @@ public class MainController {
     }
     @GetMapping("/operador/mis-envios-completados")
     public ResponseEntity<List<Repartidor>> obtenerEnviosCompletadosOperador(){
-        List<Repartidor> repartidoresConEnviosEntregados = ObtenerEnviosEntregados.obtenerEnviosEntregados();
+        List<Repartidor> repartidoresConEnviosEntregados = new ObtenerEnviosEntregados().obtenerEnvios();
         if (repartidoresConEnviosEntregados.isEmpty()) {
 
             return ResponseEntity.noContent().build();
@@ -83,7 +83,7 @@ public class MainController {
     }
     @GetMapping("/operador/envios-repartidores")
     public ResponseEntity<List<Repartidor>> obtenerEnviosRepartidores(){
-        List<Repartidor> repartidoresConEnvios = ObtenerEnviosRepartidores.enviosRepartidores();
+        List<Repartidor> repartidoresConEnvios = new ObtenerEnviosRepartidores().obtenerEnvios();
 
 
         if (repartidoresConEnvios.isEmpty()) {
