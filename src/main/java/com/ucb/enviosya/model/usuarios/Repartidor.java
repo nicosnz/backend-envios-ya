@@ -28,7 +28,7 @@ public class Repartidor extends Usuario {
         this.enviosAsignados = enviosAsignados;
     }
 
-    public boolean isEstaDisponible() {
+    public boolean getEstaDisponible() {
         return estaDisponible;
     }
 

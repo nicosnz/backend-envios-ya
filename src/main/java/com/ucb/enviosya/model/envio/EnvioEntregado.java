@@ -26,6 +26,7 @@ public class EnvioEntregado implements EstadoEnvio{
     public void asignarEnvioEntregado(Envio envio) {
         System.out.println("Envio entregado con exito");
     }
+    @Override
     public String getNombreEstado() {
         return nombreEstado;
     }

@@ -26,7 +26,7 @@ public class EnvioCreado implements EstadoEnvio{
     public void asignarEnvioEntregado(Envio envio) {
         System.out.println("Estado: " + this.nombreEstado + "no se puede realizar la accion");
     }
-
+    @Override
     public String getNombreEstado() {
         return nombreEstado;
     }

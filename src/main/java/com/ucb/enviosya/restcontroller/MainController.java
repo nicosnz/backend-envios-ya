@@ -7,14 +7,13 @@ import com.ucb.enviosya.model.envio.Envio;
 
 import com.ucb.enviosya.model.paquete.Paquete;
 import com.ucb.enviosya.model.repositorios.UsuariosRepositorio;
-import com.ucb.enviosya.model.usuarios.Operador;
-import com.ucb.enviosya.model.usuarios.Repartidor;
-import com.ucb.enviosya.model.usuarios.Usuario;
+import com.ucb.enviosya.model.usuarios.*;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.Map;
 
 
 @RestController
@@ -46,38 +45,45 @@ public class MainController {
                 nuevoEnvio.tipoPaquete,nuevoEnvio.clienteOrigen,nuevoEnvio.clienteDestino,operador);
         return ResponseEntity.ok(nuevo);
     }
-    @GetMapping("/operador/mis-envios-asignados")
-    public ResponseEntity<List<Envio>> obtenerEnviosAsignadosOperador(){
-        List<Envio> envios = Operador.getInstance().getEnviosAsignados();
-        if (envios.isEmpty()) {
-
-            return ResponseEntity.noContent().build();
-        }
-        return ResponseEntity.ok(envios);
-    }
     @GetMapping("/operador/mis-envios-no-asignados")
     public ResponseEntity<List<Envio>> obtenerEnviosNoAsignadosOperador(){
-        List<Envio> envios = Operador.getInstance().getEnviosNoAsignados();
+        List<Envio> envios = ObtenerEnviosCreados.obtenerEnviosCreados();
         if (envios.isEmpty()) {
 
             return ResponseEntity.noContent().build();
         }
         return ResponseEntity.ok(envios);
     }
-    @GetMapping("/operador/mis-envios-completados")
-    public ResponseEntity<List<Envio>> obtenerEnviosCompletadosOperador(){
-        List<Envio> envios = Operador.getInstance().getEnviosCompletados();
-        if (envios.isEmpty()) {
+    @GetMapping("/operador/mis-envios-asignados")
+    public ResponseEntity<List<Repartidor>> obtenerEnviosAsignadosOperador(){
+        List<Repartidor> repartidoresConEnvios = ObtenerEnviosAsignados.obtenerEnviosAsignados();
+        if (repartidoresConEnvios.isEmpty()) {
 
             return ResponseEntity.noContent().build();
         }
-        return ResponseEntity.ok(envios);
+        return ResponseEntity.ok(repartidoresConEnvios);
+    }
+    @GetMapping("/operador/mis-envios-transito")
+    public ResponseEntity<List<Repartidor>> obtenerEnviosTransitoOperador(){
+        List<Repartidor> repartidoresConEnviosTransito = ObtenerEnviosTransito.obtenerEnviosTransito();
+        if (repartidoresConEnviosTransito.isEmpty()) {
+
+            return ResponseEntity.noContent().build();
+        }
+        return ResponseEntity.ok(repartidoresConEnviosTransito);
+    }
+    @GetMapping("/operador/mis-envios-completados")
+    public ResponseEntity<List<Repartidor>> obtenerEnviosCompletadosOperador(){
+        List<Repartidor> repartidoresConEnviosEntregados = ObtenerEnviosEntregados.obtenerEnviosEntregados();
+        if (repartidoresConEnviosEntregados.isEmpty()) {
+
+            return ResponseEntity.noContent().build();
+        }
+        return ResponseEntity.ok(repartidoresConEnviosEntregados);
     }
     @GetMapping("/operador/envios-repartidores")
     public ResponseEntity<List<Repartidor>> obtenerEnviosRepartidores(){
-        List<Repartidor> repartidoresConEnvios = Operador.getInstance().getRepartidores().stream()
-                .filter(r -> r.getEnviosAsignados() != null && !r.getEnviosAsignados().isEmpty())
-                .toList();
+        List<Repartidor> repartidoresConEnvios = ObtenerEnviosRepartidores.enviosRepartidores();
 
 
         if (repartidoresConEnvios.isEmpty()) {
@@ -121,13 +127,12 @@ public class MainController {
             @PathVariable String id,
             @RequestBody Repartidor repartidor
             ){
-        List<Envio> envios = Operador.getInstance().getEnviosNoAsignados();
+        List<Envio> envios = Operador.getInstance().getEnviosAsignados();
         Envio envio = envios.stream().filter(envio1 -> envio1.getId().equals(id)).findFirst().orElse(null);
         Repartidor repartidor1 = Operador.getInstance().getRepartidores().stream().filter(repart -> repart.getId()
                 .equals(repartidor.getId())).findFirst().orElse(null);
         envio.asignarEnvioRepartidor(repartidor1);
-        Operador.getInstance().getEnviosNoAsignados().remove(envio);
-        Operador.getInstance().getEnviosAsignados().add(envio);
+
         return ResponseEntity.ok(envio);
     }
     @PatchMapping("marcar-envio-en-transito/{id}")
@@ -161,5 +166,14 @@ public class MainController {
 
         double precio = tipoPaquete.calcularCosto();
         return ResponseEntity.ok(precio);
+    }
+    @GetMapping("/envios-por-departamento")
+    public ResponseEntity<Map<String, Long>> obtenerEnviosPorDepartamento() {
+        Map<String, Long> resumen = EnviosPorDepartamento.obtenerCantidadPorDepartamento();
+
+        if (resumen.isEmpty()) {
+            return ResponseEntity.noContent().build();
+        }
+        return ResponseEntity.ok(resumen);
     }
 }

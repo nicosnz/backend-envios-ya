@@ -1,9 +1,6 @@
 package com.ucb.enviosya.model.repositorios;
 
-import com.ucb.enviosya.model.usuarios.Cliente;
-import com.ucb.enviosya.model.usuarios.Operador;
-import com.ucb.enviosya.model.usuarios.Repartidor;
-import com.ucb.enviosya.model.usuarios.Usuario;
+import com.ucb.enviosya.model.usuarios.*;
 import org.springframework.stereotype.Component;
 
 import java.util.HashMap;
@@ -19,6 +16,7 @@ public class UsuariosRepositorio {
         usuarios.put("eduardo@gmail.com", new Repartidor("Eduardo","eduardo@gmail.com", "12345678"));
         usuarios.put("franco@gmail.com", new Repartidor("Franco","franco@gmail.com", "12345678"));
         usuarios.put("nicolas@gmail.com", Operador.getInstance());
+        usuarios.put("camila@gmail.com", Administrador.getInstance());
     }
 
     public Usuario findByCorreo(String correo) {

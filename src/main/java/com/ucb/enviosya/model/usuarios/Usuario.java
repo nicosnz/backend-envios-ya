@@ -2,7 +2,7 @@ package com.ucb.enviosya.model.usuarios;
 
 import java.util.UUID;
 
-public abstract class Usuario {
+public class Usuario {
     protected String id;
     protected String nombre;
     protected String correo;

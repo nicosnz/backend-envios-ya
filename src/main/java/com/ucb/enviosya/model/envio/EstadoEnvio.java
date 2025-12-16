@@ -18,4 +18,5 @@ public interface EstadoEnvio {
     void asignarEnvioRepartidor(Envio envio, Repartidor repartidor);
     void asignarEnvioEnTransito(Envio envio);
     void asignarEnvioEntregado(Envio envio);
+    String getNombreEstado();
 }

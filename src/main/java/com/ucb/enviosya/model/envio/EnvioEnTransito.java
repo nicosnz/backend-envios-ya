@@ -25,6 +25,7 @@ public class EnvioEnTransito implements EstadoEnvio{
         envio.getRepartidor().setEstaDisponible(true);
         envio.setEstadoEnvio(new EnvioEntregado());
     }
+    @Override
     public String getNombreEstado() {
         return nombreEstado;
     }
